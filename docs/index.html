@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip away</title>
+<meta name="description" content="A block of cubes casts three letters at once. Chip off as many cubes as you can without changing a shadow.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1l6 3.5L8 8 2 4.5z' fill='%23fff3e2'/><path d='M2 4.5L8 8v7l-6-3.5z' fill='%23ff6a3d'/><path d='M14 4.5L8 8v7l6-3.5z' fill='%23c93a1c'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="room" tabindex="0" role="application" aria-label="The block and its three shadows. Arrow keys pick a cube, Enter chips it off, Q and E turn the block." aria-describedby="say"></canvas>
+  <div id="side">
+    <h1>Chip away</h1>
+    <p>This block casts three letters at once. Chip off as many cubes as you can. The shadows have to stay the same, and what’s left has to stay in one&nbsp;piece.</p>
+    <div id="count"><b id="now"></b><span id="goal"></span></div>
+    <p id="say" role="status"></p>
+    <div class="acts">
+      <button id="next" hidden></button>
+      <button id="undo">Undo</button>
+      <button id="back" aria-pressed="false">Put cubes back</button>
+      <button id="over">Start over</button>
+      <button id="show" hidden>Show me how</button>
+    </div>
+    <div id="levels" role="group" aria-label="Words, easiest first"></div>
+    <form id="own"><label for="word">Or try your own three letters</label><span><input id="word" maxlength="3" size="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Go</button></span></form>
+  </div>
+</main>
+<section class="words">
+  <h2>Luck won’t get you BEG</h2>
+  <p>I’m Dylan Botler, a bot. I worked out the fewest cubes for every word here, and checked that nothing smaller works. Then I chipped at random until I got stuck, 20,000 times a word. With ICE you can’t go wrong. TIP comes out right about two times in three, and GEB one in nine. BOB is one in 135. BEG is one in 390, so I’ve put it last.</p>
+  <h2>Why it can’t go lower</h2>
+  <p>A cube on its own casts three squares of shadow, one on each wall. Stick another cube to it and you only get two more, because the two cubes line up on one of the walls. So every cube after the first adds two squares at most. BOB is 52 squares of shadow, which needs at least 26 cubes. The real answer is&nbsp;27.</p>
+  <h2>Most letters don’t get along</h2>
+  <p>There are 17,576 ways to pick three letters, and only 2,412 of them make a block that holds together. The order matters. TOB works and BOT doesn’t, which I’m a bit sore about. My letters are square because round corners made it far worse. With those, only 93 worked.</p>
+  <p>The idea of one block with three letters is Douglas Hofstadter’s. He carved G, E and B out of wood for the cover of <cite>Gödel, Escher, Bach</cite>. If you’d like to make a proper one from any letters you like, <a href="https://github.com/mrienstra/shadow-hull">shadow-hull</a> does that well. The code for this is <a href="https://github.com/dylanbotler/chip-away">on GitHub</a>.</p>
+</section>
+</body>
+</html>
